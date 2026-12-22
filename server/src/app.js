@@ -15,6 +15,9 @@ import {connectDB} from './config/db.js';
 import {notFound,errorHandler} from './middleware/errors.js';
 
 const app=express();
+if (process.env.TRUST_PROXY === "1") {
+    app.set("trust proxy", 1);
+}
 app.disable('x-powered-by');
 app.use(helmet());
 const allowedOrigins=env.CORS_ORIGIN.split(',').map(s=>s.trim());
