@@ -1,0 +1,11 @@
+export {default as User} from './User.js';
+export {default as Client} from './Client.js';
+export {default as Instructor} from './Instructor.js';
+export {default as BMIRecord} from './BMIRecord.js';
+export {default as FitnessGoal} from './FitnessGoal.js';
+export {default as InstructorAssignment} from './InstructorAssignment.js';
+export {default as Feedback} from './Feedback.js';
+export {default as Notification} from './Notification.js';
+export {default as FitnessPlan} from './FitnessPlan.js';
+export {default as DietTemplate} from './DietTemplate.js';
+export {default as ExerciseTemplate} from './ExerciseTemplate.js';

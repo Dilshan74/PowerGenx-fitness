@@ -1,0 +1,509 @@
+/* Responsive layout overrides for the existing Power GenX interface. */
+:root {
+  color-scheme: dark;
+  --page-gutter: clamp(12px, 2.5vw, 36px);
+  --control-size: 44px;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  min-width: 0;
+}
+
+.app-shell,
+.main-layout,
+.workspace-content,
+.page-head,
+.dashboard-grid,
+.metrics-grid,
+.form-grid,
+.form-layout,
+.card,
+.card-head,
+.table-wrap {
+  min-width: 0;
+}
+
+.workspace-content {
+  width: 100%;
+  max-width: 1900px;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrap table {
+  min-width: 650px;
+}
+
+.modal-backdrop {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+
+.modal {
+  width: min(100%, 560px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 767px) {
+  .app-shell {
+    display: block;
+    min-height: 100dvh;
+  }
+
+  .sidebar {
+    width: min(84vw, 290px);
+    height: 100dvh;
+    padding: 18px 14px max(18px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+    width: var(--control-size);
+    height: var(--control-size);
+  }
+
+  .topbar {
+    min-width: 0;
+    padding-inline: var(--page-gutter);
+    gap: 8px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .topbar-right {
+    flex: 0 1 auto;
+  }
+
+  .mode-chip {
+    max-width: 138px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .profile-link {
+    flex: 0 0 auto;
+  }
+
+  .workspace-content {
+    gap: 14px;
+    padding-block: 18px 28px;
+  }
+
+  .page-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .page-head h1 {
+    font-size: clamp(25px, 7vw, 32px);
+    overflow-wrap: anywhere;
+  }
+
+  .head-actions,
+  .page-head .button {
+    max-width: 100%;
+  }
+
+  .dashboard-grid,
+  .form-layout,
+  .form-grid,
+  .check-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metrics-grid,
+  .metrics-grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .instructor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .goal-options,
+  .meal-grid,
+  .week-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nutrient-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .donut {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .donut .chart {
+    min-width: 0;
+    height: 190px;
+  }
+
+  .chart {
+    width: 100%;
+    min-width: 0;
+    height: clamp(190px, 56vw, 260px);
+  }
+
+  .member-hero {
+    min-width: 0;
+    align-items: stretch;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .member-hero > div {
+    min-width: 0;
+  }
+
+  .hero-goal {
+    width: 100%;
+  }
+
+  .nutrition-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nutrition-hero img {
+    width: 100%;
+    max-width: 100%;
+    object-fit: cover;
+  }
+
+  .workload-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .workload-row .capacity,
+  .workload-row > .badge {
+    grid-column: 2;
+  }
+
+  .toolbar,
+  .split-actions,
+  .pagination,
+  .quick-links {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .toolbar > *,
+  .split-actions > *,
+  .pagination > * {
+    max-width: 100%;
+  }
+
+  .pagination > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .button,
+  .icon-button,
+  input,
+  select,
+  textarea {
+    min-height: var(--control-size);
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .button {
+    white-space: normal;
+  }
+
+  .login-page {
+    min-height: 100dvh;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .login-visual {
+    min-height: clamp(150px, 28vh, 230px);
+    padding: 18px var(--page-gutter);
+  }
+
+  .login-visual h1 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+
+  .login-panel {
+    min-width: 0;
+    padding: 16px var(--page-gutter) max(24px, env(safe-area-inset-bottom));
+  }
+
+  .login-form {
+    max-width: 520px;
+    padding-block: 12px 24px;
+  }
+
+  .hero {
+    min-height: 540px;
+    padding: 54px var(--page-gutter) 112px;
+    background-position: 58% center;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 12vw, 54px);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-bottom {
+    left: var(--page-gutter);
+    right: var(--page-gutter);
+    gap: 10px 16px;
+  }
+
+  .landing-features {
+    padding-inline: var(--page-gutter);
+  }
+
+  .landing-features h2 {
+    font-size: clamp(25px, 7vw, 34px);
+  }
+
+  .landing-footer {
+    padding-inline: var(--page-gutter);
+  }
+}
+
+@media (max-width: 374px) {
+  :root {
+    --page-gutter: 12px;
+  }
+
+  .metrics-grid,
+  .metrics-grid.three,
+  .instructor-grid,
+  .nutrient-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbar {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    gap: 2px;
+  }
+
+  .mode-chip {
+    max-width: 96px;
+    padding-inline: 5px;
+    font-size: 9px;
+  }
+
+  .topbar .icon-button {
+    width: 34px;
+  }
+
+  .card {
+    padding: 13px;
+  }
+
+  .hero {
+    min-height: 520px;
+  }
+
+  .hero-bottom span {
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .app-shell {
+    display: block;
+    min-height: 100dvh;
+  }
+
+  .sidebar {
+    width: min(300px, 72vw);
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+    width: var(--control-size);
+    height: var(--control-size);
+  }
+
+  .topbar {
+    padding-inline: 20px;
+  }
+
+  .workspace-content {
+    padding: 24px clamp(20px, 3vw, 32px);
+  }
+
+  .metrics-grid,
+  .metrics-grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid,
+  .check-grid,
+  .instructor-grid,
+  .nutrient-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .meal-grid,
+  .week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .goal-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart {
+    height: clamp(220px, 32vw, 300px);
+  }
+
+  .login-page {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .login-panel {
+    padding-inline: clamp(18px, 3vw, 36px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-shell {
+    grid-template-columns: clamp(218px, 18vw, 265px) minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    width: auto;
+    height: 100dvh;
+    transform: none;
+  }
+
+  .menu-toggle,
+  .mobile-scrim {
+    display: none;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .metrics-grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .instructor-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .meal-grid,
+  .week-grid {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --page-gutter: clamp(32px, 2.5vw, 48px);
+  }
+
+  .workspace-content {
+    padding-block: 32px;
+  }
+
+  .dashboard-grid {
+    gap: 20px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .login-visual {
+    min-height: 120px;
+  }
+
+  .login-page {
+    min-height: 100dvh;
+  }
+
+  .hero {
+    min-height: 460px;
+  }
+
+  .modal {
+    max-height: calc(100dvh - 16px);
+  }
+}

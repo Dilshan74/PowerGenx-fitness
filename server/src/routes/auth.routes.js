@@ -1,0 +1,14 @@
+import {Router} from 'express';
+import rateLimit from 'express-rate-limit';
+import * as c from '../controllers/auth.js';
+import {authenticate} from '../middleware/auth.js';
+import {validate} from '../middleware/validate.js';
+import {loginSchema,createClientSchema,profileSchema,passwordChangeSchema} from '../utils/schemas.js';
+const router=Router();
+const authLimiter=rateLimit({windowMs:15*60*1000,limit:25,standardHeaders:'draft-7',legacyHeaders:false,message:{error:'Too many attempts; try again later'}});
+router.post('/login',authLimiter,validate(loginSchema),c.login);
+router.post('/register',authLimiter,validate(createClientSchema),c.register);
+router.get('/me',authenticate,c.me);
+router.patch('/me',authenticate,validate(profileSchema),c.updateProfile);
+router.patch('/password',authenticate,authLimiter,validate(passwordChangeSchema),c.changePassword);
+export default router;

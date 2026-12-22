@@ -1,0 +1,10 @@
+import {Router} from 'express';
+import {authenticate} from '../middleware/auth.js';
+import {validateId} from '../middleware/validate.js';
+import * as c from '../controllers/notifications.js';
+const router=Router();
+router.use(authenticate);
+router.get('/',c.list);
+router.patch('/read-all',c.readAll);
+router.patch('/:id/read',validateId,c.read);
+export default router;

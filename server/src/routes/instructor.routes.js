@@ -1,0 +1,13 @@
+import {Router} from 'express';
+import * as c from '../controllers/instructors.js';
+import {authenticate,allow} from '../middleware/auth.js';
+import {validate,validateId} from '../middleware/validate.js';
+import {instructorCreateSchema,instructorEditSchema,statusSchema} from '../utils/schemas.js';
+const router=Router();
+router.use(authenticate);
+router.get('/',allow('admin'),c.list);
+router.post('/',allow('admin'),validate(instructorCreateSchema),c.create);
+router.get('/:id',allow('admin','instructor'),validateId,c.detail);
+router.patch('/:id',allow('admin'),validateId,validate(instructorEditSchema),c.edit);
+router.patch('/:id/status',allow('admin'),validateId,validate(statusSchema),c.status);
+export default router;
