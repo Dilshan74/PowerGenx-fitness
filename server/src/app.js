@@ -2,7 +2,6 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
-import mongoose from 'mongoose';
 import {env} from './config/env.js';
 import auth from './routes/auth.routes.js';
 import clients from './routes/client.routes.js';
@@ -11,6 +10,8 @@ import dashboard from './routes/dashboard.routes.js';
 import reports from './routes/report.routes.js';
 import notifications from './routes/notification.routes.js';
 import templates from './routes/template.routes.js';
+import * as models from './models/index.js';
+import {connectDB} from './config/db.js';
 import {notFound,errorHandler} from './middleware/errors.js';
 
 const app=express();
@@ -27,9 +28,35 @@ app.use((req,res,next)=>{
 });
 app.use(express.json({limit:'64kb'}));
 app.use(rateLimit({windowMs:60*1000,limit:200,standardHeaders:'draft-7',legacyHeaders:false,message:{error:'Too many requests'}}));
-app.get('/api/health',(req,res)=>{
-  const connected=mongoose.connection.readyState===1;
-  res.status(connected?200:503).json({status:connected?'ok':'database_unavailable'});
+app.get('/api/health',async(req,res)=>{
+ try{
+  await connectDB();
+  res.status(200).json({status:'ok'});
+ }catch(error){
+  console.error('Health check database connection failed:',error.message);
+  res.status(503).json({status:'database_unavailable'});
+ }
+});
+let modelsReadyPromise;
+async function ensureModels(){
+ if(!modelsReadyPromise){
+  modelsReadyPromise=Promise.all(Object.values(models).map(model=>model.init()))
+   .then(()=>undefined)
+   .catch(error=>{
+    modelsReadyPromise=undefined;
+    throw error;
+   });
+ }
+ await modelsReadyPromise;
+}
+app.use('/api',async(req,res,next)=>{
+ try{
+  await connectDB();
+  await ensureModels();
+  next();
+ }catch(error){
+  next(error);
+ }
 });
 app.use('/api/auth',auth);
 app.use('/api/clients',clients);

@@ -4,7 +4,10 @@ import {env} from './src/config/env.js';
 import {connectDB} from './src/config/db.js';
 import * as models from './src/models/index.js';
 
-try{
+export default app;
+
+async function startLocalServer(){
+ try{
   mongoose.connection.on('disconnected',()=>console.warn('Database disconnected'));
   mongoose.connection.on('reconnected',()=>console.log('Database reconnected:',mongoose.connection.name));
   mongoose.connection.on('error',err=>console.error('Database error:',err.message));
@@ -21,4 +24,9 @@ try{
   console.error('Database connection / server startup failed:',error.message);
   await mongoose.disconnect();
   process.exitCode=1;
+ }
+}
+
+if(process.env.VERCEL!=='1'){
+ await startLocalServer();
 }
