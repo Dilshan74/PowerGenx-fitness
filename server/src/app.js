@@ -16,7 +16,15 @@ import {notFound,errorHandler} from './middleware/errors.js';
 const app=express();
 app.disable('x-powered-by');
 app.use(helmet());
-app.use(cors({origin:env.CORS_ORIGIN.split(',').map(s=>s.trim())}));
+const allowedOrigins=env.CORS_ORIGIN.split(',').map(s=>s.trim());
+app.use((req,res,next)=>{
+ const origin=req.headers.origin;
+ let sameOrigin=false;
+ if(origin&&req.headers.host){
+  try{sameOrigin=new URL(origin).host===req.headers.host;}catch{}
+ }
+ cors({origin:!origin||allowedOrigins.includes(origin)||sameOrigin})(req,res,next);
+});
 app.use(express.json({limit:'64kb'}));
 app.use(rateLimit({windowMs:60*1000,limit:200,standardHeaders:'draft-7',legacyHeaders:false,message:{error:'Too many requests'}}));
 app.get('/api/health',(req,res)=>{
