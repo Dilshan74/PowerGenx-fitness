@@ -69,5 +69,11 @@ app.use('/api/reports',reports);
 app.use('/api/notifications',notifications);
 app.use('/api/templates',templates);
 app.use(notFound);
+app.get("/", (req, res) => {
+    res.status(200).json({
+        message: "Power GenX Fitness API is running",
+        status: "ok"
+    });
+});
 app.use(errorHandler);
 export default app;
